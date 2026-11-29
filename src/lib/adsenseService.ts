@@ -74,6 +74,10 @@ export function saveAdSenseConfig(config: Partial<AdSenseConfig>): AdSenseConfig
 
   try {
     fs.writeFileSync(CONFIG_PATH, JSON.stringify(updated, null, 2), 'utf-8');
+    if (updated.adsTxt) {
+      const publicAdsPath = path.join(process.cwd(), 'public', 'ads.txt');
+      fs.writeFileSync(publicAdsPath, updated.adsTxt.trim() + '\n', 'utf-8');
+    }
   } catch (err) {
     console.error('Error saving adsense.json:', err);
   }
